@@ -161,7 +161,7 @@ const OfferCloseUpInner = () => {
   return (
     <>
       <Ground />
-      <Headline text="They make [candles].|They need [quality containers]." />
+      <Headline text="They make [candles].|They need [someone to hold them]." />
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', paddingTop: 250 }}>
         <div
           style={{
@@ -280,7 +280,7 @@ const ChatCloseUpInner = () => {
   return (
     <>
       <Ground />
-      <Headline text="[One batch.] [Two shopfronts.]" stagger={10} />
+      <Headline text="One batch. Two shops. Zero [ghosting]." stagger={6} />
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', paddingTop: 170 }}>
         <div style={{ width: 1020, display: 'flex', flexDirection: 'column' }}>
           {bubble('chat-1.png', 'Bubble: rhubarb and fig', 14, '10% 50%')}
@@ -320,7 +320,7 @@ const PhoneTrioInner = () => {
   return (
     <>
       <Ground />
-      <Headline text="Every great [collab] starts here" />
+      <Headline text="From first swipe to [first sale]" />
       <div style={{ position: 'absolute', left: 0, right: 0, top: 230, height: 900 }}>
         {side(-1, 'img_0166.png', 'Left phone')}
         {side(1, 'img_0171.png', 'Right phone')}

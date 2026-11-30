@@ -39,14 +39,14 @@ export const BondPromo = () => (
     <TransitionSeries.Sequence name="02 Find a partner" durationInFrames={105}>
       <PhoneScene
         name="Find a partner"
-        headline="Find a [local] business partner"
+        headline="Single and ready to [collaborate]"
         decor={
           <>
             <Chip at={30} x={LEFT} y={520} icon={<Pin />}>
               Leeds
             </Chip>
             <Chip at={44} x={RIGHT} y={700}>
-              17 businesses to see
+              17 hot singles nearby
             </Chip>
           </>
         }
@@ -59,7 +59,7 @@ export const BondPromo = () => (
     <TransitionSeries.Sequence name="03 Swipe" durationInFrames={150}>
       <PhoneScene
         name="Swipe"
-        headline="Swipe through [local businesses]"
+        headline="Swipe right on [your next partner]"
         decor={
           <>
             <SwipeReaction kind="pass" at={30} until={58} x={LEFT + 40} y={620} />
@@ -79,17 +79,17 @@ export const BondPromo = () => (
     <TransitionSeries.Sequence name="04 Perfect match" durationInFrames={120}>
       <PhoneScene
         name="Perfect match"
-        headline="Find the [perfect match]"
+        headline="It's a match! [Strictly business.]"
         decor={
           <>
             <Chip at={16} x={LEFT} y={470} accent icon={<SparkleIcon size={30} color="#2E2838" />}>
-              AI matching
+              AI matchmaker
             </Chip>
             <Chip at={64} x={RIGHT} y={640}>
               Home fragrance · Leeds
             </Chip>
             <Chip at={78} x={LEFT} y={780}>
-              Verified · ★ 4.8
+              Verified. No catfish.
             </Chip>
           </>
         }
@@ -113,7 +113,7 @@ export const BondPromo = () => (
     <TransitionSeries.Sequence name="07 AI help" durationInFrames={135}>
       <PhoneScene
         name="AI help"
-        headline="AI that plans, then [acts for you]"
+        headline="Meet your AI [wingman]"
         decor={
           <>
             <Twinkle at={18} x={640} y={380} size={44} />
@@ -126,7 +126,7 @@ export const BondPromo = () => (
               x={RIGHT + 30}
               steps={[
                 { at: 30, label: 'Plans your campaign', icon: 'sparkle' },
-                { at: 56, label: 'You review it', icon: 'check' },
+                { at: 56, label: 'You give the nod', icon: 'check' },
                 { at: 82, label: 'It goes live', icon: 'arrow' },
               ]}
             />
@@ -141,14 +141,14 @@ export const BondPromo = () => (
     <TransitionSeries.Sequence name="08 Pitch" durationInFrames={110}>
       <PhoneScene
         name="Pitch"
-        headline="Pitch a [collaboration]"
+        headline="Make the [first move]"
         decor={
           <>
             <Chip at={40} x={LEFT} y={560}>
               Cross-promotion
             </Chip>
             <Chip at={76} x={RIGHT} y={720} accent icon={<Check />}>
-              Proposal sent
+              Proposal sent. Smooth.
             </Chip>
           </>
         }
@@ -163,7 +163,7 @@ export const BondPromo = () => (
     <TransitionSeries.Sequence name="09 Plan the drop" durationInFrames={105}>
       <PhoneScene
         name="Plan the drop"
-        headline="Plan the first [product drop]"
+        headline="First date: [a product drop]"
         decor={
           <>
             <Chip at={18} x={LEFT} y={430}>
@@ -173,7 +173,7 @@ export const BondPromo = () => (
               Rhubarb & fig
             </Chip>
             <Chip at={46} x={LEFT} y={690}>
-              50/50 split
+              50/50 split.
             </Chip>
             <Chip at={60} x={RIGHT} y={810}>
               Refill card
@@ -197,7 +197,7 @@ export const BondPromo = () => (
     <TransitionSeries.Transition presentation={circlesReveal()} timing={linearTiming({ durationInFrames: 26, easing: inOut })} />
 
     <TransitionSeries.Sequence name="12 CTA" durationInFrames={130}>
-      <BrandScene name="CTA" line="Find your [perfect business collab]" />
+      <BrandScene name="CTA" line="Swipe right on [Bond]." />
     </TransitionSeries.Sequence>
   </TransitionSeries>
 );

@@ -29,17 +29,17 @@ committing it.
 | # | Scene | Screenshot(s) | Transition out |
 | --- | --- | --- | --- |
 | 1 | Hook: app icon, "Bond", "Stronger Together" | none | Circles |
-| 2 | Find a local business partner | 0157 | Slide |
-| 3 | Swipe through local businesses (touch dot, Pass then Like) | 0157 → 0159 → 0157 → 0158 | Slide |
-| 4 | Find the perfect match (AI filters, then the profile) | 0165 → 0160 | Zoom |
-| 5 | "They make candles. They need quality containers." | offer card cropped from 0160 | Circles |
+| 2 | Single and ready to collaborate | 0157 | Slide |
+| 3 | Swipe right on your next partner (touch dot, Pass then Like) | 0157 → 0159 → 0157 → 0158 | Slide |
+| 4 | It's a match! Strictly business. (AI filters, then the profile) | 0165 → 0160 | Zoom |
+| 5 | "They make candles. They need someone to hold them." | offer card cropped from 0160 | Circles |
 | 6 | "Your ceramic mugs. Their scented wax." + both logos overlapping | company logos | Slide |
-| 7 | "AI that plans, then acts for you" + plan → review → goes live steps | 0162 | Slide |
-| 8 | Pitch a collaboration (proposal sheet, tap Send) | 0160 → 0169 | Slide |
-| 9 | Plan the first product drop | 0161 | Zoom |
-| 10 | "One batch. Two shopfronts." chat bubbles | bubbles cropped from 0161 | Slide |
-| 11 | Every great collab starts here (three phones) | 0166, 0161, 0171 | Circles |
-| 12 | CTA: app icon, "Bond", "Find your perfect business collab" | none | — |
+| 7 | "Meet your AI wingman" + plan → review → goes live steps | 0162 | Slide |
+| 8 | Make the first move (proposal sheet, tap Send) | 0160 → 0169 | Slide |
+| 9 | First date: a product drop | 0161 | Zoom |
+| 10 | "One batch. Two shops. Zero ghosting." chat bubbles | bubbles cropped from 0161 | Slide |
+| 11 | Your next power couple starts here (three phones) | 0166, 0161, 0171 | Circles |
+| 12 | CTA: app icon, "Bond", "Swipe right on Bond." | none | — |
 
 ## Code layout
 
