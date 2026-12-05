@@ -22,7 +22,7 @@ The app's packages are installed into `node_modules/` by the venv's npm, at the 
 
 ## First-time setup
 
-From the `react-app/` folder:
+From the `bond-app/` folder:
 
 ```sh
 # 1. Create the venv and put Node 26.13.0 inside it
@@ -33,7 +33,7 @@ python3 -m venv .venv
 # 2. Activate it
 source .venv/bin/activate
 
-# 3. Check you're using the venv's Node (path should end in react-app/.venv/bin/node)
+# 3. Check you're using the venv's Node (path should end in bond-app/.venv/bin/node)
 which node && node -v
 
 # 4. Install the app's packages exactly as locked

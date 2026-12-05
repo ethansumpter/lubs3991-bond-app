@@ -1,4 +1,4 @@
-# Publishes the Bond Expo demo (react-app/) on every push to main:
+# Publishes the Bond Expo demo (bond-app/) on every push to main:
 #   - web:    exports the web build and deploys it to EAS Hosting (production URL)
 #   - native: publishes an EAS Update on the "main" branch, openable in Expo Go
 #
@@ -9,7 +9,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "react-app/**"
+      - "bond-app/**"
       - ".github/workflows/publish-bond.yml"
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ concurrency:
 
 defaults:
   run:
-    working-directory: react-app
+    working-directory: bond-app
 
 jobs:
   web:
@@ -32,7 +32,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: react-app/package-lock.json
+          cache-dependency-path: bond-app/package-lock.json
 
       - uses: expo/expo-github-action@v8
         with:
@@ -57,7 +57,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: react-app/package-lock.json
+          cache-dependency-path: bond-app/package-lock.json
 
       - uses: expo/expo-github-action@v8
         with:

@@ -1,7 +1,7 @@
 import { loadFont } from '@remotion/fonts';
 import { staticFile } from 'remotion';
 
-// Lexend is Bond's only typeface (react-app/docs/bond-brand-kit.md).
+// Lexend is Bond's only typeface (bond-app/docs/bond-brand-kit.md).
 export const FONT = 'Lexend';
 
 const weights = [

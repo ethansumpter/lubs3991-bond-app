@@ -27,7 +27,7 @@ One person, the **host**, runs the app from their computer. Everyone else opens 
 
 ### Start the app
 
-From `react-app/`:
+From `bond-app/`:
 
 ```sh
 source .venv/bin/activate
