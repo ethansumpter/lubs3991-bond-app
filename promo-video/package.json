@@ -26,6 +26,7 @@
   },
   "scripts": {
     "dev": "remotion studio",
+    "audio": "node --env-file=.env scripts/generate-music.mjs",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"

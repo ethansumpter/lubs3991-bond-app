@@ -161,7 +161,7 @@ const OfferCloseUpInner = () => {
   return (
     <>
       <Ground />
-      <Headline text="They make [candles].|They need [someone to hold them]." />
+      <Headline text="They make [candles].|They need [reusable vessels]." />
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', paddingTop: 250 }}>
         <div
           style={{

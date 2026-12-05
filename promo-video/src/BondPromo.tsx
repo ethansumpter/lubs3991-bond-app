@@ -1,6 +1,6 @@
 import { linearTiming, springTiming, TransitionSeries } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
-import { Easing } from 'remotion';
+import { Easing, Html5Audio, interpolate, staticFile, useVideoConfig } from 'remotion';
 
 import { AgentSteps, Chip, SparkleIcon, SwipeReaction, Tap, TouchDot, Twinkle } from './components/Decor';
 import { BrandScene, ChatCloseUp, OfferCloseUp, PhoneScene, PhoneTrio, PLATINUM, Statement } from './components/Scenes';
@@ -29,14 +29,26 @@ const Check = () => (
  * overlapping circles (the match motif), slides between phone scenes and a
  * zoom-through into the close-ups.
  */
-export const BondPromo = () => (
-  <TransitionSeries style={{ backgroundColor: PLATINUM }}>
+/** Tracks made by `npm run audio -- <style>`, in public/music/. */
+export type MusicStyle = 'spy' | 'pop' | 'apple';
+
+/** Background music: fades in quickly, fades out over the last 1.5 s. */
+const Music = ({ style }: { readonly style: MusicStyle }) => {
+  const { durationInFrames: end } = useVideoConfig();
+  const volume = (f: number) => interpolate(f, [0, 12, end - 45, end], [0, 0.8, 0.8, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return <Html5Audio name="Music" src={staticFile(`music/bond-promo-${style}.mp3`)} volume={volume} />;
+};
+
+export const BondPromo = ({ music }: { readonly music: MusicStyle }) => (
+  <>
+    <Music style={music} />
+    <TransitionSeries style={{ backgroundColor: PLATINUM }}>
     <TransitionSeries.Sequence name="01 Hook" durationInFrames={100}>
       <BrandScene name="Hook" line="[Stronger Together]" />
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={circlesReveal()} timing={linearTiming({ durationInFrames: 26, easing: inOut })} />
 
-    <TransitionSeries.Sequence name="02 Find a partner" durationInFrames={105}>
+    <TransitionSeries.Sequence name="02 Find a partner" durationInFrames={135}>
       <PhoneScene
         name="Find a partner"
         headline="Single and ready to [collaborate]"
@@ -46,7 +58,7 @@ export const BondPromo = () => (
               Leeds
             </Chip>
             <Chip at={44} x={RIGHT} y={700}>
-              17 hot singles nearby
+              17 potential matches
             </Chip>
           </>
         }
@@ -76,7 +88,7 @@ export const BondPromo = () => (
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={slide({ direction: 'from-right' })} timing={springTiming({ config: { damping: 200 }, durationInFrames: 22 })} />
 
-    <TransitionSeries.Sequence name="04 Perfect match" durationInFrames={120}>
+    <TransitionSeries.Sequence name="04 Perfect match" durationInFrames={150}>
       <PhoneScene
         name="Perfect match"
         headline="It's a match! [Strictly business.]"
@@ -100,17 +112,21 @@ export const BondPromo = () => (
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={zoomThrough()} timing={linearTiming({ durationInFrames: 20, easing: inOut })} />
 
-    <TransitionSeries.Sequence name="05 Candles close-up" durationInFrames={130}>
+    <TransitionSeries.Sequence name="05 Candles close-up" durationInFrames={160}>
       <OfferCloseUp name="Candles close-up" />
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={circlesReveal()} timing={linearTiming({ durationInFrames: 26, easing: inOut })} />
 
-    <TransitionSeries.Sequence name="06 Mugs and wax" durationInFrames={170}>
+    <TransitionSeries.Sequence name="06 Mugs and wax" durationInFrames={198}>
       <Statement name="Mugs and wax" />
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={slide({ direction: 'from-bottom' })} timing={springTiming({ config: { damping: 200 }, durationInFrames: 22 })} />
 
-    <TransitionSeries.Sequence name="07 AI help" durationInFrames={135}>
+    <TransitionSeries.Sequence
+      name="07 AI help"
+      durationInFrames={137}
+      trimBefore={28}
+    >
       <PhoneScene
         name="AI help"
         headline="Meet your AI [wingman]"
@@ -138,7 +154,7 @@ export const BondPromo = () => (
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={slide({ direction: 'from-right' })} timing={springTiming({ config: { damping: 200 }, durationInFrames: 22 })} />
 
-    <TransitionSeries.Sequence name="08 Pitch" durationInFrames={110}>
+    <TransitionSeries.Sequence name="08 Pitch" durationInFrames={123}>
       <PhoneScene
         name="Pitch"
         headline="Make the [first move]"
@@ -160,7 +176,11 @@ export const BondPromo = () => (
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={slide({ direction: 'from-right' })} timing={springTiming({ config: { damping: 200 }, durationInFrames: 22 })} />
 
-    <TransitionSeries.Sequence name="09 Plan the drop" durationInFrames={105}>
+    <TransitionSeries.Sequence
+      name="09 Plan the drop"
+      durationInFrames={122}
+      trimBefore={13}
+    >
       <PhoneScene
         name="Plan the drop"
         headline="First date: [a product drop]"
@@ -196,8 +216,9 @@ export const BondPromo = () => (
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={circlesReveal()} timing={linearTiming({ durationInFrames: 26, easing: inOut })} />
 
-    <TransitionSeries.Sequence name="12 CTA" durationInFrames={130}>
+    <TransitionSeries.Sequence name="12 CTA" durationInFrames={160}>
       <BrandScene name="CTA" line="Swipe right on [Bond]." />
     </TransitionSeries.Sequence>
-  </TransitionSeries>
+    </TransitionSeries>
+  </>
 );

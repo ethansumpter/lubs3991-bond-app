@@ -66,7 +66,7 @@ export const RichText = ({
         const sweep = interpolate(frame, [m, m + 14], [0, 1], { ...clamp, easing: out });
         const pop = interpolate(frame, [m, m + 6, m + 16], [1, 1.07, 1], clamp);
         return [
-          <span key={k} style={{ ...word, scale: pop, margin: '0 -0.08em' }}>
+          <span key={k} style={{ ...word, scale: pop, margin: '0 -0.08em 0 0.02em' }}>
             <span style={{ position: 'relative', display: 'inline-block', padding: '0 0.16em' }}>
               <span
                 style={{
