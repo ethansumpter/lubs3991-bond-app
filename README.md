@@ -3,6 +3,8 @@
 Bond matches small businesses by their skills, so owners can trade expertise,
 collaborate and grow together.
 
+**Live web demo:** https://bond-lubs3991.expo.app/
+
 ## What's in this repo
 
 | Folder | What it is |
@@ -18,5 +20,5 @@ collaborate and grow together.
 
 Each push to `main` that changes `bond-app/` runs
 [`.github/workflows/publish-bond.yml`](.github/workflows/publish-bond.yml). It
-deploys the web build to EAS Hosting and publishes an EAS Update you can open in
-Expo Go. It needs the `EXPO_TOKEN` repository secret.
+deploys the web build to EAS Hosting (https://bond-lubs3991.expo.app/) and
+publishes an EAS Update you can open in Expo Go. It needs the `EXPO_TOKEN` repository secret.

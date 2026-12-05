@@ -17,3 +17,7 @@ doc doesn't cover what's needed, ask rather than invent.
 - [`docs/bond-demo-data.md`](docs/bond-demo-data.md) — hardcoded fictional demo seed data and its rules
 
 When a decision changes how the app works, update the matching doc in the same change.
+
+To add demo companies, use the `add-demo-company` skill
+(`.claude/skills/add-demo-company/`). After any change to `src/data/`, run
+`npm run check-data`.

@@ -1,6 +1,7 @@
 # Publishes the Bond Expo demo (bond-app/) on every push to main:
 #   - web:    exports the web build and deploys it to EAS Hosting (production URL)
 #   - native: publishes an EAS Update on the "main" branch, openable in Expo Go
+# Both only run if check.yml (lint, typecheck, demo data) passes.
 #
 # Requires the repository secret EXPO_TOKEN (expo.dev → Account settings → Access tokens).
 name: Publish Bond demo
@@ -22,15 +23,20 @@ defaults:
     working-directory: bond-app
 
 jobs:
+  check:
+    name: Check
+    uses: ./.github/workflows/check.yml
+
   web:
     name: Deploy web to EAS Hosting
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: bond-app/.nvmrc
           cache: npm
           cache-dependency-path: bond-app/package-lock.json
 
@@ -49,13 +55,14 @@ jobs:
 
   native:
     name: Publish EAS Update
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: bond-app/.nvmrc
           cache: npm
           cache-dependency-path: bond-app/package-lock.json
 

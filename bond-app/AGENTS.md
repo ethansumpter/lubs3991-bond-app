@@ -19,9 +19,13 @@ npx expo lint               # lint
 npx tsc --noEmit            # typecheck
 npx expo-doctor             # diagnose dependency and config issues
 npx expo install --fix      # fix incompatible package versions
+npm run check-data          # check the demo data in src/data/ against docs/bond-demo-data.md
+npm run check               # lint + typecheck + check-data (CI runs this too)
 ```
 
-Run lint and typecheck before declaring any task done.
+Run `npm run check` before declaring any task done. Lint warnings from the
+`react-hooks/*` React Compiler rules are known issues in existing code; don't
+add new ones.
 
 ## Navigation & Routing
 

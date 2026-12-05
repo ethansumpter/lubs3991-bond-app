@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ConnectionIcon } from '@/components/bond-logo';
 import { GlassSurface } from '@/components/glass';
 import { useTabBarSlideStyle } from '@/components/tab-bar-visibility';
-import { radius, space, useBondColors } from '@/theme/tokens';
+import { space, useBondColors } from '@/theme/tokens';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 

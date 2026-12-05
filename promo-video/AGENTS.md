@@ -6,13 +6,11 @@ and commands.
 
 ## Remotion skills
 
-Install the Remotion agent skills before working here:
+The Remotion agent skills are committed in `.agents/skills/` (pinned in
+`skills-lock.json`), with `.claude/skills/` symlinks for Claude Code. To update
+them, run `npx -y skills@latest add remotion-dev/skills -y` in this folder.
 
-```bash
-npx -y skills@latest add remotion-dev/skills -g -y
-```
-
-Then follow the `remotion-best-practices` skill. It routes to the others, such
+Follow the `remotion-best-practices` skill. It routes to the others, such
 as markup, transitions, render and studio. Docs: https://www.remotion.dev/docs
 
 ## Rules
@@ -31,9 +29,10 @@ as markup, transitions, render and studio. Docs: https://www.remotion.dev/docs
   - Green and red are only for the Pass/Like reactions in the swipe scene.
 - Don't invent app features. On-screen claims and labels should match what the
   app does, as described in `../bond-app/docs/`.
-- The app screenshots come from `../brand/app-screenshots`. Copy them
-  into `public/screens/` as 8-bit PNGs rather than referencing them across folders.
+- The screenshots, app icon and fonts in `public/` are copies. Update them with
+  `npm run sync-assets` rather than referencing files across folders.
+  `public/crops/` is cut by hand.
 - Check visual changes by rendering stills
   (`npx remotion still BondPromo <file> --frame=<n>`) before rendering the whole video.
-- Typecheck with `npx tsc --noEmit` before declaring a change done.
+- Run `npm run lint` (ESLint and typecheck) before declaring a change done.
 - `out/` is gitignored, so don't commit rendered videos.

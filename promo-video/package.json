@@ -17,11 +17,13 @@
     "remotion": "4.0.547"
   },
   "devDependencies": {
+    "@expo-google-fonts/lexend": "0.4.1",
     "@remotion/eslint-config-flat": "4.0.547",
     "@types/react": "19.3.0",
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
     "prettier": "3.8.1",
+    "sharp": "0.35.6",
     "typescript": "5.9.3"
   },
   "scripts": {
@@ -29,7 +31,8 @@
     "audio": "node --env-file=.env scripts/generate-music.mjs",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "sync-assets": "node scripts/sync-assets.mjs"
   },
   "allowScripts": {
     "esbuild": false

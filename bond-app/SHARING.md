@@ -120,7 +120,11 @@ To keep it simple, split the work: one person per company, or per tab.
 
 ## Opening the published version (no host needed)
 
-Every push to `main` publishes the app with the **Publish Bond demo** GitHub Action. To open that version in Expo Go without anyone running a dev server:
+Every push to `main` publishes the app with the **Publish Bond demo** GitHub Action.
+
+**In a browser:** open https://bond-lubs3991.expo.app/. It's the web build of the latest published version.
+
+**In Expo Go**, without anyone running a dev server:
 
 1. On GitHub, open **Actions → Publish Bond demo**, then the latest successful run.
 2. On the run's summary page, under **Open in Expo Go**, scan the QR code. On iPhone use the Camera app; on Android, scan from inside Expo Go. Or open the `exp://` link shown there on your phone.

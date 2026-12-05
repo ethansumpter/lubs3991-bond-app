@@ -2,6 +2,8 @@
 
 Bond matches small businesses on what they can offer and what they're looking for, so they can collaborate. This folder is the iOS/Android app, built with [Expo](https://expo.dev) (React Native).
 
+**Live web demo:** https://bond-lubs3991.expo.app/ (redeployed on every push to `main` that changes this folder).
+
 Product, design and demo-data docs live in [`docs/`](docs/). Read those before building a feature.
 
 ## Requirements
