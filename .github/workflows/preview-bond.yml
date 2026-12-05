@@ -4,7 +4,8 @@
 # Both go in one PR comment (QR code + links) that's updated on every push.
 # When the PR closes, the alias and the EAS Update branch are deleted.
 #
-# PRs from forks are skipped: they can't use the EXPO_TOKEN secret.
+# PRs from forks and from Dependabot are skipped: GitHub doesn't give them the
+# EXPO_TOKEN secret (and Dependabot only updates workflow files).
 name: Preview Bond app
 
 on:
@@ -27,7 +28,7 @@ env:
 jobs:
   check:
     name: Check
-    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
     uses: ./.github/workflows/check.yml
 
   preview:
@@ -107,7 +108,7 @@ jobs:
 
   cleanup:
     name: Delete preview
-    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
