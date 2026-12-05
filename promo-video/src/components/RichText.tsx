@@ -30,7 +30,7 @@ const tokenize = (text: string): Token[] =>
 /**
  * Text whose words rise in one by one (blur to sharp). Emphasised phrases get
  * a powder-blue pill that sweeps in behind them once they land, with
- * grape-deep text for contrast (6.7:1, docs/bond-brand-kit.md).
+ * grape-deep text for contrast (6.7:1, brand/bond-brand-kit.md).
  */
 export const RichText = ({
   text,

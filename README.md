@@ -9,9 +9,10 @@ collaborate and grow together.
 | --- | --- |
 | [`bond-app/`](bond-app) | Bond, the Expo / React Native mobile app. Start with [`bond-app/README.md`](bond-app/README.md); product and design docs are in [`bond-app/docs/`](bond-app/docs) |
 | [`promo-video/`](promo-video) | Bond's promo video, built with [Remotion](https://www.remotion.dev/docs) from the app screenshots. See [`promo-video/README.md`](promo-video/README.md) |
+| [`brand/`](brand) | Shared brand material: the brand kit ([`bond-brand-kit.md`](brand/bond-brand-kit.md) and its source PDF), app screenshots and the promo video's storyboard frames. Neither project loads files from here; copy what you need in |
 
-Each folder is its own project with its own `package.json`. Run its commands
-from inside that folder.
+`bond-app/` and `promo-video/` are separate projects, each with its own
+`package.json`. Run a project's commands from inside its folder.
 
 ## Publishing
 

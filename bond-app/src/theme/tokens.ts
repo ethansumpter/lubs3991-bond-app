@@ -1,6 +1,6 @@
 import { useColorScheme } from 'react-native';
 
-/** Bond semantic colour tokens — see docs/bond-brand-kit.md. Use these in UI code. */
+/** Bond semantic colour tokens — see ../brand/bond-brand-kit.md. Use these in UI code. */
 const light = {
   surface: '#F0F3F5',
   surfaceRaised: '#FFFFFF',

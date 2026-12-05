@@ -6,7 +6,7 @@ import { PulseRings } from './Decor';
 import { IPhone17Pro } from './IPhone17Pro';
 import { POWDER, RichText } from './RichText';
 
-// Bond brand palette (bond-app/docs/bond-brand-kit.md).
+// Bond brand palette (brand/bond-brand-kit.md).
 export const PLATINUM = '#F0F3F5';
 export const GRAPE = '#544A63';
 

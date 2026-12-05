@@ -3,7 +3,7 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from '
 import { AccessibilityInfo, type ColorValue, Platform, type StyleProp, View, type ViewStyle } from 'react-native';
 
 /**
- * iOS liquid glass, iOS only (docs/bond-brand-kit.md, "iOS liquid glass").
+ * iOS liquid glass, iOS only (../brand/bond-brand-kit.md, "iOS liquid glass").
  * Used for the footer bar and the floating buttons. Everywhere else (Android,
  * web, iOS before 26, or Reduce Transparency on) the same components draw
  * Bond's normal solid surfaces instead.

@@ -1,6 +1,8 @@
 # Bond — Brand Kit
 
 > Context for AI agents. Source: Bond Brand Kit PDF (colour scheme, typeface, logo, general theme), plus the Bond Design System artifact for derived and semantic tokens. Where they disagree, the Brand Kit PDF wins. Use semantic tokens in UI code; use brand tokens directly only in marketing/illustration.
+>
+> File paths below (`src/…`, `assets/…`, `public/…`, `app.json`) are relative to `bond-app/`. Shared by the app and the promo video.
 
 ## Brand
 - **Name:** Bond · **Tagline:** "Stronger Together"
@@ -43,7 +45,7 @@ Tint scrims and shadows with grape-deep, never navy or black.
 | `--link` / `--focus-ring` | `#4A5A8A` | `#A2B2D8` | Links; 2px focus outline |
 | `--line` | `#D5D9E2` | `#3D3549` | Dividers, input borders (never text) |
 
-**Discover swipe wash** (only use): green `#2E9E5B` for like / swipe right and red `#D64545` for pass / swipe left, laid over the card at up to 45% opacity while it's dragged (`swipeTint` in `src/theme/tokens.ts`). Never used for text or elsewhere in the UI. The promo video (`../promo-video`) uses them for its Pass/Like reactions in the swipe scene, and nowhere else.
+**Discover swipe wash** (only use): green `#2E9E5B` for like / swipe right and red `#D64545` for pass / swipe left, laid over the card at up to 45% opacity while it's dragged (`swipeTint` in `src/theme/tokens.ts`). Never used for text or elsewhere in the UI. The promo video (`promo-video/`) uses them for its Pass/Like reactions in the swipe scene, and nowhere else.
 
 Dark mode: `data-theme="dark"` on the page wrapper.
 

@@ -1,6 +1,6 @@
 # Bond — Features, Data Model & Matching Logic
 
-> Context for AI agents. Source: LUBS3991 "App function and features" spec. Screen layout lives in `bond-app-structure.md`; styling in `bond-brand-kit.md`.
+> Context for AI agents. Source: LUBS3991 "App function and features" spec. Screen layout lives in `bond-app-structure.md`; styling in `../../brand/bond-brand-kit.md`.
 
 ## Core value
 Fair, equivalent exchange of skills/services between businesses. Matching is driven by **what a firm can offer ↔ what another is looking for**.

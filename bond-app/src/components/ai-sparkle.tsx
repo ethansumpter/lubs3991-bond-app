@@ -3,7 +3,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useBondColors } from '@/theme/tokens';
 
 /**
- * Bond's "AI" mark: a four-point sparkle (docs/bond-brand-kit.md). Used wherever
+ * Bond's "AI" mark: a four-point sparkle (../brand/bond-brand-kit.md). Used wherever
  * something is AI-powered: the assistant bubble and AI matching in the filters.
  * Decorative: the label next to it (or the button's own label) says what it is.
  */

@@ -1,6 +1,6 @@
 # Bond — Demo Seed Data (hardcoded)
 
-> Context for AI agents. Fixed demo content for the Bond prototype. All companies, reviews and links are **fictional**; links use the reserved `.example` domain. Follow the screen layout in `bond-app-structure.md`, the field rules in `bond-features.md` and the voice in `bond-brand-kit.md` (plain, warm, specific; no hype, no emoji).
+> Context for AI agents. Fixed demo content for the Bond prototype. All companies, reviews and links are **fictional**; links use the reserved `.example` domain. Follow the screen layout in `bond-app-structure.md`, the field rules in `bond-features.md` and the voice in `../../brand/bond-brand-kit.md` (plain, warm, specific; no hype, no emoji).
 
 ## Data rules for the demo
 - Each company has an **owner** (`ownerName`, full name only, no role), shown only on that company's own Profile and in Leads after a match. **No owner or personal names anywhere else**: Discover and Network cards, offers, prompts, reviews and comments stay business-only. Companies speak as "we".

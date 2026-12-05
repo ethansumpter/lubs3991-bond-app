@@ -1,6 +1,6 @@
 # Bond — App Structure & Screen Layout
 
-> Context for AI agents. Source: LUBS3991 "App function and features" spec (Manvi & Zhuoran Zhang) + hand-drawn wireframes. Visual styling lives in `bond-brand-kit.md`; matching/business logic in `bond-features.md`.
+> Context for AI agents. Source: LUBS3991 "App function and features" spec (Manvi & Zhuoran Zhang) + hand-drawn wireframes. Visual styling lives in `../../brand/bond-brand-kit.md`; matching/business logic in `bond-features.md`.
 
 ## Product in one line
 Bond is a **B2B collaboration-matching phone app** (Hinge-style UX) that matches small businesses on what they *can offer* and what they are *looking for*, so they can run joint promotions, bundles and skill/service swaps.

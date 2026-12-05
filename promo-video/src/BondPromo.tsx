@@ -24,7 +24,7 @@ const Check = () => (
 );
 
 /**
- * Bond promo: 12 scenes following assets/video-example-shots, using the app
+ * Bond promo: 12 scenes following brand/video-example-shots, using the app
  * screenshots in an iPhone 17 Pro frame. 30 fps, 1920×1080. Transitions:
  * overlapping circles (the match motif), slides between phone scenes and a
  * zoom-through into the close-ups.

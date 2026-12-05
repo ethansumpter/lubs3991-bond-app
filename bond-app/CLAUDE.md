@@ -13,7 +13,7 @@ doc doesn't cover what's needed, ask rather than invent.
 
 - [`docs/bond-app-structure.md`](docs/bond-app-structure.md) — product summary, global layout, screens and navigation
 - [`docs/bond-features.md`](docs/bond-features.md) — features, data model and matching logic
-- [`docs/bond-brand-kit.md`](docs/bond-brand-kit.md) — brand, voice, design tokens and visual styling
+- [`../brand/bond-brand-kit.md`](../brand/bond-brand-kit.md) — brand, voice, design tokens and visual styling
 - [`docs/bond-demo-data.md`](docs/bond-demo-data.md) — hardcoded fictional demo seed data and its rules
 
 When a decision changes how the app works, update the matching doc in the same change.
