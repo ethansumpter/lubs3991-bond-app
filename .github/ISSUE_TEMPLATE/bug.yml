@@ -1,0 +1,47 @@
+name: Bug
+description: Something in the app or promo video isn't working as it should
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - App screen (Discover, Network, Proposals, Leads, Profile)
+        - Demo panel
+        - AI assistant
+        - Promo video
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Discover
+        2. Swipe right on Wick & Wild
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where you saw it
+      multiple: true
+      options:
+        - iPhone (Expo Go)
+        - Android (Expo Go)
+        - Web (bond-lubs3991.expo.app or a PR preview)
+        - Local dev server
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+      description: Optional, but they help a lot.

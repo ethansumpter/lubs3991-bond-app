@@ -1,0 +1,142 @@
+# Preview builds of the Bond app for each pull request that changes bond-app/.
+#   - web:    deploys the web build to EAS Hosting under the alias pr-<number>
+#   - native: publishes an EAS Update on the branch pr-<number>, openable in Expo Go
+# Both go in one PR comment (QR code + links) that's updated on every push.
+# When the PR closes, the alias and the EAS Update branch are deleted.
+#
+# PRs from forks are skipped: they can't use the EXPO_TOKEN secret.
+name: Preview Bond app
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths:
+      - "bond-app/**"
+      - ".github/workflows/preview-bond.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-bond-${{ github.event.number }}
+  cancel-in-progress: true
+
+env:
+  PREVIEW_NAME: pr-${{ github.event.number }}
+
+jobs:
+  check:
+    name: Check
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    uses: ./.github/workflows/check.yml
+
+  preview:
+    name: Publish preview
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    defaults:
+      run:
+        working-directory: bond-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: bond-app/.nvmrc
+          cache: npm
+          cache-dependency-path: bond-app/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - run: npm ci
+
+      - name: Export web build
+        run: npx expo export --platform web
+
+      # Reusing the alias moves it to the new deployment, so the URL stays the same.
+      - name: Deploy web preview
+        run: eas deploy --alias "$PREVIEW_NAME" --non-interactive
+
+      - name: Publish EAS Update
+        id: update
+        uses: expo/expo-github-action/preview@v8
+        with:
+          working-directory: bond-app
+          command: eas update --branch ${{ env.PREVIEW_NAME }} --message "Preview of PR #${{ github.event.number }}" --non-interactive
+          qr-target: expo-go
+          comment: false
+
+      - name: Comment on the PR
+        uses: actions/github-script@v7
+        env:
+          WEB_URL: https://bond-lubs3991--${{ env.PREVIEW_NAME }}.expo.app/
+          QR: ${{ steps.update.outputs.qr }}
+          LINK: ${{ steps.update.outputs.link }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        with:
+          script: |
+            const marker = '<!-- bond-preview -->';
+            const { WEB_URL, QR, LINK, SHA } = process.env;
+            const body = [
+              marker,
+              '## Bond app preview',
+              '',
+              `**Web:** ${WEB_URL}`,
+              '',
+              '**Expo Go:** scan with the iPhone Camera app, or from inside Expo Go on Android. Needs the latest Expo Go.',
+              '',
+              `<img src="${QR}" alt="QR code for opening this preview in Expo Go" width="200" height="200" />`,
+              '',
+              `Or open this link on the phone: \`${LINK}\``,
+              '',
+              `Built from ${SHA.slice(0, 7)}. Demo panel changes only last until the app reloads.`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body?.startsWith(marker));
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+  cleanup:
+    name: Delete preview
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: bond-app/.nvmrc
+          cache: npm
+          cache-dependency-path: bond-app/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      # EAS reads app.json, whose config plugins come from node_modules.
+      - name: Install
+        working-directory: bond-app
+        run: npm ci
+
+      # Either may already be gone (or never made, if the preview failed), so
+      # these don't fail the run.
+      - name: Delete web alias
+        working-directory: bond-app
+        continue-on-error: true
+        run: eas deploy:alias:delete "$PREVIEW_NAME" --non-interactive
+
+      - name: Delete EAS Update branch
+        working-directory: bond-app
+        continue-on-error: true
+        run: eas branch:delete "$PREVIEW_NAME" --non-interactive

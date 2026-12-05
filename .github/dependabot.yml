@@ -1,0 +1,16 @@
+# Keeps the GitHub Actions used in .github/workflows/ up to date, in one PR a month.
+#
+# npm packages aren't covered on purpose:
+#   - bond-app: Expo pins versions to the SDK. Upgrade with `npx expo install --fix`
+#     (or an SDK upgrade), not with individual version bumps.
+#   - promo-video: all @remotion/* packages must be the same version. Upgrade
+#     with `npm run upgrade` (remotion upgrade).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]

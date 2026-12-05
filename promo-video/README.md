@@ -24,6 +24,7 @@ Run these from this folder.
 | `npx remotion render BondPromo out/bond-promo.mp4` | Render the video (about 1 minute) |
 | `npx remotion still BondPromo out/frame.png --frame=150` | Render one frame as an image |
 | `npx tsc --noEmit` | Typecheck |
+| GitHub: **Actions → Render promo video** | Render in CI and download the MP4 from the run, no local setup needed. Pick the music track when you start it |
 
 `out/` is gitignored, so share a rendered video by sending the file, not by
 committing it.

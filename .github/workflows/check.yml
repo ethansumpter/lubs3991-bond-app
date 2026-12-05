@@ -9,10 +9,21 @@ on:
     branches: [main]
   workflow_call:
 
+permissions:
+  contents: read
+
+# A new push to a PR cancels its outdated run. github.workflow is the caller's
+# name when publish-bond.yml or preview-bond.yml calls this, so their runs don't
+# cancel each other.
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   bond-app:
     name: Bond app
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: bond-app
@@ -38,6 +49,7 @@ jobs:
   promo-video:
     name: Promo video
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: promo-video

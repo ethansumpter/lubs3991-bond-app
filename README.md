@@ -21,4 +21,12 @@ collaborate and grow together.
 Each push to `main` that changes `bond-app/` runs
 [`.github/workflows/publish-bond.yml`](.github/workflows/publish-bond.yml). It
 deploys the web build to EAS Hosting (https://bond-lubs3991.expo.app/) and
-publishes an EAS Update you can open in Expo Go. It needs the `EXPO_TOKEN` repository secret.
+publishes an EAS Update you can open in Expo Go. It needs the `EXPO_TOKEN`
+repository secret, and only runs once [`check.yml`](.github/workflows/check.yml)
+(lint, typecheck and the demo-data check) passes.
+
+Pull requests that change `bond-app/` get their own web and Expo Go preview,
+posted as a comment on the PR
+([`preview-bond.yml`](.github/workflows/preview-bond.yml)). To get the promo
+video without setting up Remotion, run **Actions → Render promo video**
+([`render-promo.yml`](.github/workflows/render-promo.yml)).

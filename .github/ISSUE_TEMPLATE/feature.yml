@@ -1,0 +1,29 @@
+name: Feature or change
+description: Suggest a new feature or a change to how something works
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem or idea?
+      description: Who is it for, and what can't they do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+    validations:
+      required: true
+  - type: dropdown
+    id: docs
+    attributes:
+      label: Docs this affects
+      description: These docs are the source of truth, so they're updated with the change.
+      multiple: true
+      options:
+        - bond-app/docs/bond-app-structure.md (screens and navigation)
+        - bond-app/docs/bond-features.md (features and data)
+        - bond-app/docs/bond-demo-data.md (demo data)
+        - brand/bond-brand-kit.md (brand and styling)
+        - None / not sure

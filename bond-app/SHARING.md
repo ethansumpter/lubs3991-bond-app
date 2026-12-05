@@ -8,6 +8,7 @@ One person, the **host**, runs the app from their computer. Everyone else opens 
 - [For teammates](#for-teammates)
 - [How saving works when several people edit](#how-saving-works-when-several-people-edit)
 - [Opening the published version (no host needed)](#opening-the-published-version-no-host-needed)
+- [Trying a pull request](#trying-a-pull-request)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -134,6 +135,19 @@ Each run has its own QR code, so use the newest run to get the latest version.
 **You must be signed in to Expo Go** (Profile tab → Sign in) with an Expo account that's a member of the **ethansumpters-team** organisation. Since May 2026 Expo Go only opens published updates for projects your account owns or belongs to; anyone else gets `Failed to download remote update`. The host adds teammates on expo.dev → ethansumpters-team → Members. (A dev server link from `npx expo start` doesn't need this.)
 
 This is a **production** build: the demo panel shows **Build mode: production**, and edits only last until the app reloads. To change the shared demo data, use a host's dev server as described above.
+
+---
+
+## Trying a pull request
+
+Every pull request that changes `bond-app/` gets its own preview, from the **Preview Bond app** GitHub Action, once the checks pass. A comment on the PR has:
+
+- a **web** link, `https://bond-lubs3991--pr-<number>.expo.app/`
+- a **QR code** and `exp://` link for Expo Go, published on the EAS Update branch `pr-<number>`
+
+The comment is updated on every push, so it always shows the PR's latest version. Expo Go needs the same sign-in as the published version above. When the PR is merged or closed, the preview is deleted.
+
+Previews aren't made for PRs from forks, because they can't use the repo's Expo token.
 
 ---
 
